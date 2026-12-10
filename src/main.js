@@ -510,7 +510,8 @@ function resize() {
   const height = Math.round(window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight);
   camera.aspect = width / height;
   if (currentScreen === 'select') camera.position.set(0, 8, 18);
-  else if (currentScreen === 'battle' && height > width) camera.position.set(0, 14, 16);
+  else if (currentScreen === 'battle' && height > width) camera.position.set(0, 12, 14);
+  else if (currentScreen === 'battle') camera.position.set(7.5, 10.5, 13);
   else camera.position.set(9, 13, 16);
   camera.fov = currentScreen === 'battle' && height > width
     ? THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(11.5 / (camera.position.length() * camera.aspect))), 42, 74)
