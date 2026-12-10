@@ -456,7 +456,7 @@ buildArena();
 
 function renderTitle() {
   currentScreen = 'title';
-  ui.innerHTML = `<section class="screen title-screen"><div class="title-content"><div class="eyebrow">なかまと ぼうけん！</div><h1>むさすを<br>倒せ！</h1><p class="title-note">3人のなかまと へいわをまもろう</p><button class="primary-button" id="start-button">ゲームスタート</button></div><div class="rotate-hint">スマホは横向きがおすすめ</div></section>`;
+  ui.innerHTML = `<section class="screen title-screen"><div class="title-content"><div class="eyebrow">なかまと ぼうけん！</div><h1>むさすを<br>倒せ！</h1><p class="title-note">3人のなかまと へいわをまもろう</p><button class="primary-button" id="start-button">ゲームスタート</button></div><div class="rotate-hint">スマホは縦持ちで遊べます</div></section>`;
   document.querySelector('#start-button').addEventListener('click', () => {
     // Browsers allow audio playback after a direct user gesture.
     titleBgm.play().catch(() => {});
@@ -465,7 +465,7 @@ function renderTitle() {
 }
 function renderSelect() {
   currentScreen = 'select';
-  ui.innerHTML = `<section class="screen select-screen"><div class="panel"><h2>いっしょに戦うキャラをえらぼう！</h2><p class="sub">画像とタイプを見て選ぼう！</p><div class="character-grid">${characters.map((c, i) => `<button class="character-card ${selected === i ? 'selected' : ''}" data-index="${i}" style="--accent:${c.accent}" aria-pressed="${selected === i}"><span class="avatar"><img src="${import.meta.env.BASE_URL}${c.imagePath}" alt="${c.name}" loading="eager"></span><strong>${c.name}</strong><small>${c.type}タイプ · ${c.role}</small><span class="character-stats"><span>❤️ HP <b>${c.maxHp}</b></span><span>👊 攻撃 <b>×${c.attackDamage}</b></span></span></button>`).join('')}</div><div class="select-footer"><span class="helper">のこりの2人も なかまとして登場！</span><button class="primary-button" id="battle-button">このメンバーで出発</button></div></div><div class="rotate-hint">スマホは横向きがおすすめ</div></section>`;
+  ui.innerHTML = `<section class="screen select-screen"><div class="panel"><h2>いっしょに戦うキャラをえらぼう！</h2><p class="sub">画像とタイプを見て選ぼう！</p><div class="character-grid">${characters.map((c, i) => `<button class="character-card ${selected === i ? 'selected' : ''}" data-index="${i}" style="--accent:${c.accent}" aria-pressed="${selected === i}"><span class="avatar"><img src="${import.meta.env.BASE_URL}${c.imagePath}" alt="${c.name}" loading="eager"></span><strong>${c.name}</strong><small>${c.type}タイプ · ${c.role}</small><span class="character-stats"><span>❤️ HP <b>${c.maxHp}</b></span><span>👊 攻撃 <b>×${c.attackDamage}</b></span></span></button>`).join('')}</div><div class="select-footer"><span class="helper">のこりの2人も なかまとして登場！</span><button class="primary-button" id="battle-button">このメンバーで出発</button></div></div><div class="rotate-hint">スマホは縦持ちで遊べます</div></section>`;
   resize();
   showCharacterPreviews();
   ui.querySelectorAll('.character-card').forEach(button => button.addEventListener('click', () => { selected = Number(button.dataset.index); renderSelect(); }));
@@ -498,17 +498,24 @@ function startBattle() {
   buddyModels.forEach((model, slot) => { model.userData.previewAttack = false; model.userData.nameTag.visible = true; model.scale.setScalar(1); model.position.set(...places[slot]); playMotion(model, 'walk'); });
   const allyNames = order.map(index => characters[index].name).join('・');
   wave = 0; defeated = 0; playerMaxHp = characters[selected].maxHp; playerHp = playerMaxHp; enemies = []; nextWaveAt = 0; attackReady = 0; specialReady = 0;
-  ui.innerHTML = `<section class="screen battle-screen"><div class="battle-hud"><div class="hud-stack"><div class="hud-chip" id="wave-label">WAVE 1 / 4</div><div class="hud-chip" id="remaining-label">のこり 20体</div><div class="hud-chip" id="progress-label">0 / 20</div><div class="health-wrap"><span>❤️ 自分</span><div class="health-track"><i id="hp-fill"></i></div><b id="player-hp-text">${playerMaxHp} / ${playerMaxHp}</b></div><div class="hud-chip" id="target-hp">むさす HP -- / 2</div></div><div class="hud-chip ally-chip">なかま <span>${allyNames}</span></div></div><div class="toast">${characters[selected].name}が リーダーになった！</div><div class="touch-controls"><div class="stick" id="stick" aria-label="移動スティック"><i id="stick-knob"></i></div><div class="action-buttons"><button class="action-button special" id="special-button"><b>✨ 必殺技</b><small>タップ！</small></button><button class="action-button attack" id="attack-button"><b>👊 攻撃</b><small>タップ！</small></button></div></div><div class="keyboard-hint">移動：WASD / ←↑↓→　攻撃：Space・J　必殺技：K</div><div class="rotate-hint">スマホは横向きにすると遊びやすいよ</div></section>`;
+  ui.innerHTML = `<section class="screen battle-screen"><div class="battle-hud"><div class="hud-stack"><div class="hud-chip" id="wave-label">WAVE 1 / 4</div><div class="hud-chip" id="remaining-label">のこり 20体</div><div class="hud-chip" id="progress-label">0 / 20</div><div class="health-wrap"><span>❤️ 自分</span><div class="health-track"><i id="hp-fill"></i></div><b id="player-hp-text">${playerMaxHp} / ${playerMaxHp}</b></div><div class="hud-chip" id="target-hp">むさす HP -- / 2</div></div><div class="hud-chip ally-chip">なかま <span>${allyNames}</span></div></div><div class="toast">${characters[selected].name}が リーダーになった！</div><div class="touch-controls"><div class="stick" id="stick" aria-label="移動スティック"><i id="stick-knob"></i></div><div class="action-buttons"><button class="action-button special" id="special-button"><b>✨ 必殺技</b><small>タップ！</small></button><button class="action-button attack" id="attack-button"><b>👊 攻撃</b><small>タップ！</small></button></div></div><div class="keyboard-hint">移動：WASD / ←↑↓→　攻撃：Space・J　必殺技：K</div><div class="rotate-hint">スマホは縦持ちで遊べます</div></section>`;
+  resize();
   leader = buddyModels[0];
   bindBattleControls();
   updateHud();
   beginWave();
 }
 function resize() {
-  const width = window.innerWidth, height = window.innerHeight;
+  const width = Math.round(window.visualViewport?.width || document.documentElement.clientWidth || window.innerWidth);
+  const height = Math.round(window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight);
   camera.aspect = width / height;
   if (currentScreen === 'select') camera.position.set(0, 8, 18);
-  else camera.position.set(9, width < height ? 17 : 13, 16);
+  else if (currentScreen === 'battle' && height > width) camera.position.set(0, 17, 19);
+  else camera.position.set(9, 13, 16);
+  camera.fov = currentScreen === 'battle' && height > width
+    ? THREE.MathUtils.radToDeg(2 * Math.atan(11.5 / (camera.position.length() * camera.aspect)))
+    : 42;
+  camera.fov = THREE.MathUtils.clamp(camera.fov, 42, 86);
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
@@ -609,6 +616,8 @@ function animate() {
   renderer.render(scene, camera);
 }
 window.addEventListener('resize', resize);
+window.visualViewport?.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resize);
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', handleKeyUp);
 resize();
