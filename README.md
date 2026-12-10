@@ -18,6 +18,8 @@ Three.js と Vite で作る、スマホ・PC向けの小さな3Dブラウザゲ�
 3. GitHub のリポジトリで **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定します（初回のみ）。
 4. ワークフローの完了後、[ゲームを開く](https://takashi10078.github.io/musasu-game/) で公開結果を確認します。
 
+公開画面が真っ白で `/src/main.js` の404が出る場合は、Pages がソースHTMLを配信しています。**Settings → Pages → Build and deployment → Source** が **GitHub Actions** になっていることを確認し、Actions の **Deploy to GitHub Pages** が成功した後に強制再読み込みしてください。ワークフローは `dist/index.html` の参照先を検査してから公開します。
+
 画像、音声、GLB モデルは `public/` に置き、コード内では `import.meta.env.BASE_URL` を先頭に付けて読み込みます。これにより公開先の `/musasu-game/` が各アセットのURLに反映されます。
 
 ## フォルダ構成

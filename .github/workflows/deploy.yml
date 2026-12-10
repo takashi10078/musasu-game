@@ -29,6 +29,17 @@ jobs:
         run: npm install
       - name: Build site
         run: npm run build
+      - name: Verify built entry paths
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+
+          const html = readFileSync('dist/index.html', 'utf8');
+          assert.match(html, /src="\/musasu-game\/assets\/[^"]+\.js"/, 'Built JavaScript must use the GitHub Pages base path.');
+          assert.match(html, /href="\/musasu-game\/assets\/[^"]+\.css"/, 'Built CSS must use the GitHub Pages base path.');
+          assert.doesNotMatch(html, /\/src\/main\.js/, 'The development entry must not be published.');
+          NODE
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
