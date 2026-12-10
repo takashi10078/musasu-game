@@ -9,6 +9,17 @@ Three.js と Vite で作る、スマホ・PC向けの小さな3Dブラウザゲ�
 3. `npm run dev` を実行し、表示されたURLをブラウザで開きます。
 4. 公開用ファイルを作るときは `npm run build` を実行します。生成物は `dist/` に入ります。
 
+## GitHub Pages で公開
+
+このリポジトリは GitHub Actions でビルドして GitHub Pages に公開できます。
+
+1. `vite.config.js` はローカル開発では `/`、公開ビルドでは `/musasu-game/` を使います。
+2. 変更を `main` ブランチへ push すると、`.github/workflows/deploy.yml` が依存関係をインストールして `dist/` を作り、Pages に配信します。Actions タブで実行状況を確認できます。
+3. GitHub のリポジトリで **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定します（初回のみ）。
+4. ワークフローの完了後、[ゲームを開く](https://takashi10078.github.io/musasu-game/) で公開結果を確認します。
+
+画像、音声、GLB モデルは `public/` に置き、コード内では `import.meta.env.BASE_URL` を先頭に付けて読み込みます。これにより公開先の `/musasu-game/` が各アセットのURLに反映されます。
+
 ## フォルダ構成
 
 ```text
